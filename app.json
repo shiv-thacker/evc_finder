@@ -1,6 +1,7 @@
 {
   "expo": {
-    "name": "ev-charging-v2",
+    "name": "EV-Charging-Station-App",
+    "scheme": "ev-charging-station-app",
     "slug": "ev-charging-v2",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,22 +9,50 @@
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
+    "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.evchargingapp.v2",
+      "config": {
+        "googleMapsApiKey": "AIzaSyCXsk8oRxfkEmQCh8IO96JFms-7ajCKE24"
+      },
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app needs access to your location to find nearby EV charging stations.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Allow EV Station App to use your location."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "package": "com.evchargingapp.v2",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyCXsk8oRxfkEmQCh8IO96JFms-7ajCKE24"
+        }
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow EV Station App to use your location."
+        }
+      ]
+    ]
   }
 }
